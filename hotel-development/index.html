@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Development | HIG Companies</title>
+
+  <!-- Back to Home: ../index.html -->
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config (Bronze Brand Twist) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'luxury-black': '#050505', // Deep Obsidian
+            'luxury-charcoal': '#121212', // Soft Contrast
+            'luxury-bronze': '#CD7F32', // Metallic Bronze (Brand Twist)
+            'luxury-gold': '#CD7F32', // Override gold with bronze for this division
+            'luxury-white': '#F9F9F9', // Off-White Text
+          },
+          fontFamily: {
+            'serif': ['Playfair Display', 'serif'], // For Headings
+            'sans': ['Inter', 'sans-serif'], // For Body
+          },
+          letterSpacing: {
+            'luxury': '.15em', // For main headings (Rolex-style)
+            'luxury-wide': '.25em', // For subheadings
+            'luxury-ultra': '.35em', // For labels/small text
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Animations -->
+  <style>
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    .ken-burns {
+      animation: kenBurns 20s ease-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.15); }
+    }
+
+    .slow-zoom {
+      animation: slowZoom 20000ms ease-out infinite alternate;
+    }
+
+    /* Navigation Scroll Effect */
+    #navbar.scrolled {
+      background-color: rgba(5, 5, 5, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(205, 127, 50, 0.1); /* Bronze tint */
+    }
+  </style>
+</head>
+<body class="bg-luxury-black text-luxury-white">
+
+  <!-- Navigation Bar -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-6 flex justify-between items-center">
+
+      <!-- Left: Back to Hub Arrow -->
+      <a href="../index.html" class="group flex items-center gap-2 mr-6 hover:opacity-100 transition-opacity duration-300">
+        <svg class="w-4 h-4 text-luxury-bronze group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        <span class="font-sans text-[10px] uppercase tracking-wider text-luxury-bronze group-hover:text-white transition-colors duration-300">
+          Hub
+        </span>
+      </a>
+
+      <!-- Center: Division Logo -->
+      <div class="flex-1 flex justify-center md:justify-start">
+        <h1 class="font-serif text-lg md:text-xl font-bold tracking-wide">
+          <span class="text-white/50">HIG</span>
+          <span class="text-white/30 mx-2">|</span>
+          <span class="text-white">HOTEL DEVELOPMENT</span>
+        </h1>
+      </div>
+
+      <!-- Right: Desktop Menu -->
+      <ul class="hidden lg:flex space-x-8 xl:space-x-10">
+        <li>
+          <a href="#portfolio" class="font-sans text-xs uppercase tracking-[0.2em] text-white hover:text-luxury-bronze transition-colors duration-300">
+            Portfolio
+          </a>
+        </li>
+        <li>
+          <a href="#investment-strategy" class="font-sans text-xs uppercase tracking-[0.2em] text-white hover:text-luxury-bronze transition-colors duration-300">
+            Investment Strategy
+          </a>
+        </li>
+        <li>
+          <a href="#partners" class="font-sans text-xs uppercase tracking-[0.2em] text-white hover:text-luxury-bronze transition-colors duration-300">
+            Partners
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="font-sans text-xs uppercase tracking-[0.2em] text-white hover:text-luxury-bronze transition-colors duration-300">
+            Contact
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden text-white focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 bg-luxury-black z-40 transform translate-x-full transition-transform duration-400 ease-out lg:hidden">
+    <div class="flex flex-col items-center justify-center h-full space-y-8">
+      <!-- Close Button -->
+      <button id="mobile-menu-close" class="absolute top-8 right-8 text-white focus:outline-none">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Mobile Menu Items -->
+      <a href="#portfolio" class="font-sans text-xl uppercase tracking-[0.2em] text-white hover:text-luxury-bronze transition-colors duration-300">
+        Portfolio
+      </a>
+      <a href="#investment-strategy" class="font-sans text-xl uppercase tracking-[0.2em] text-white hover:text-luxury-bronze transition-colors duration-300">
+        Investment Strategy
+      </a>
+      <a href="#partners" class="font-sans text-xl uppercase tracking-[0.2em] text-white hover:text-luxury-bronze transition-colors duration-300">
+        Partners
+      </a>
+      <a href="#contact" class="font-sans text-xl uppercase tracking-[0.2em] text-white hover:text-luxury-bronze transition-colors duration-300">
+        Contact
+      </a>
+
+      <!-- Back to Hub (Mobile) -->
+      <div class="pt-8 border-t border-white/10 w-64">
+        <a href="../index.html" class="flex items-center justify-center gap-3 text-luxury-bronze hover:text-white transition-colors duration-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+          <span class="font-sans text-sm uppercase tracking-wider">
+            Back to Hub
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center overflow-hidden">
+    <!-- Background Image with Slow Zoom -->
+    <div class="absolute inset-0 slow-zoom">
+      <img
+        src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1920&q=80"
+        alt="Luxury hotel resort interior"
+        class="w-full h-full object-cover"
+      />
+    </div>
+
+    <!-- Gradient Overlay (Left to Right) -->
+    <div class="absolute inset-0 bg-gradient-to-r from-luxury-black via-luxury-black/50 to-transparent"></div>
+
+    <!-- Hero Content (Left-Aligned, Magazine Style) -->
+    <div class="relative z-10 pl-12 md:pl-32 max-w-4xl">
+      <!-- Pre-title -->
+      <p class="font-sans text-xs uppercase tracking-[0.3em] text-luxury-bronze mb-6">
+        Asset Class: Hospitality
+      </p>
+
+      <!-- Main Title -->
+      <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-white leading-tight mb-8">
+        The Art of<br/>Exceptional Returns
+      </h1>
+
+      <!-- Subtext -->
+      <p class="font-sans text-base md:text-lg text-gray-300 leading-relaxed max-w-lg mb-12">
+        Developing category-defining assets for the world's most discerning investors.
+      </p>
+
+      <!-- Play Button CTA -->
+      <button class="group flex items-center gap-4 hover:gap-6 transition-all duration-500">
+        <!-- Circle with Bronze Border -->
+        <div class="w-16 h-16 rounded-full border-2 border-luxury-bronze flex items-center justify-center group-hover:bg-luxury-bronze/10 transition-all duration-500">
+          <svg class="w-6 h-6 text-luxury-bronze ml-1" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+        <!-- Label -->
+        <span class="font-sans text-sm uppercase tracking-wider text-white/80 group-hover:text-white transition-colors duration-500">
+          View Project Film
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Investment Strategy Section -->
+  <section id="investment-strategy" class="bg-gradient-to-b from-luxury-black via-[#0a0a0a] to-[#121212] py-24">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-16 lg:gap-24">
+
+        <!-- Left Column: Introduction (1/3) -->
+        <div class="lg:col-span-1">
+          <!-- Label -->
+          <p class="font-sans text-xs uppercase tracking-widest text-luxury-bronze mb-6">
+            Our Methodology
+          </p>
+
+          <!-- Headline -->
+          <h2 class="font-serif text-3xl md:text-4xl text-white leading-tight mb-6">
+            Rigorous Analysis.<br/>Unmatched Execution.
+          </h2>
+
+          <!-- Body -->
+          <p class="font-sans text-base text-gray-400 leading-relaxed">
+            We identify undervalued assets in high-barrier markets and unlock their potential through design-driven repositioning.
+          </p>
+        </div>
+
+        <!-- Right Column: 2x2 Grid of Pillars (2/3) -->
+        <div class="lg:col-span-2">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Pillar 1: Acquisition -->
+            <div class="strategy-card group p-8 bg-white/5 backdrop-blur-sm border border-white/10 hover:border-luxury-bronze/50 transition-all duration-500 opacity-0 translate-y-8">
+              <div class="mb-4">
+                <div class="w-12 h-12 rounded-full border border-luxury-bronze/30 flex items-center justify-center group-hover:bg-luxury-bronze/10 transition-all duration-500">
+                  <span class="font-serif text-lg text-luxury-bronze">01</span>
+                </div>
+              </div>
+              <h3 class="font-serif text-2xl text-white mb-3">
+                Acquisition
+              </h3>
+              <p class="font-sans text-sm text-gray-400 leading-relaxed">
+                Data-driven market entry.
+              </p>
+            </div>
+
+            <!-- Pillar 2: Development -->
+            <div class="strategy-card group p-8 bg-white/5 backdrop-blur-sm border border-white/10 hover:border-luxury-bronze/50 transition-all duration-500 opacity-0 translate-y-8">
+              <div class="mb-4">
+                <div class="w-12 h-12 rounded-full border border-luxury-bronze/30 flex items-center justify-center group-hover:bg-luxury-bronze/10 transition-all duration-500">
+                  <span class="font-serif text-lg text-luxury-bronze">02</span>
+                </div>
+              </div>
+              <h3 class="font-serif text-2xl text-white mb-3">
+                Development
+              </h3>
+              <p class="font-sans text-sm text-gray-400 leading-relaxed">
+                Architectural value-add.
+              </p>
+            </div>
+
+            <!-- Pillar 3: Operations -->
+            <div class="strategy-card group p-8 bg-white/5 backdrop-blur-sm border border-white/10 hover:border-luxury-bronze/50 transition-all duration-500 opacity-0 translate-y-8">
+              <div class="mb-4">
+                <div class="w-12 h-12 rounded-full border border-luxury-bronze/30 flex items-center justify-center group-hover:bg-luxury-bronze/10 transition-all duration-500">
+                  <span class="font-serif text-lg text-luxury-bronze">03</span>
+                </div>
+              </div>
+              <h3 class="font-serif text-2xl text-white mb-3">
+                Operations
+              </h3>
+              <p class="font-sans text-sm text-gray-400 leading-relaxed">
+                Yield-focused management.
+              </p>
+            </div>
+
+            <!-- Pillar 4: Exit -->
+            <div class="strategy-card group p-8 bg-white/5 backdrop-blur-sm border border-white/10 hover:border-luxury-bronze/50 transition-all duration-500 opacity-0 translate-y-8">
+              <div class="mb-4">
+                <div class="w-12 h-12 rounded-full border border-luxury-bronze/30 flex items-center justify-center group-hover:bg-luxury-bronze/10 transition-all duration-500">
+                  <span class="font-serif text-lg text-luxury-bronze">04</span>
+                </div>
+              </div>
+              <h3 class="font-serif text-2xl text-white mb-3">
+                Exit
+              </h3>
+              <p class="font-sans text-sm text-gray-400 leading-relaxed">
+                Strategic disposition.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Project Spotlight Section -->
+  <section class="bg-[#121212] border-t border-white/5 py-32 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+      <div class="relative">
+
+        <!-- Mobile: Stack Layout -->
+        <div class="lg:hidden space-y-8">
+          <!-- Image -->
+          <div class="overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80"
+              alt="The Azure Meridian luxury resort"
+              class="w-full h-[600px] object-cover saturate-[0.6] brightness-[0.8] sepia-[0.2] hover:saturate-100 hover:brightness-100 hover:sepia-0 hover:-translate-y-2 transition-all duration-[1200ms] ease-out"
+            />
+          </div>
+
+          <!-- Text Content -->
+          <div class="bg-luxury-black p-8 border-l-2 border-luxury-bronze">
+            <p class="font-sans text-[10px] uppercase tracking-widest text-luxury-bronze mb-6 drop-shadow-lg">
+              Currently in Development
+            </p>
+            <h2 class="font-serif text-4xl text-white leading-tight mb-6 drop-shadow-lg">
+              The Azure<br/>Meridian
+            </h2>
+            <p class="font-sans text-sm text-gray-400 mb-8 flex items-center gap-3 drop-shadow-lg">
+              <span>Maldives</span>
+              <span class="text-white/30">•</span>
+              <span>120 Keys</span>
+              <span class="text-white/30">•</span>
+              <span>Q4 2026</span>
+            </p>
+            <a href="#" class="font-sans text-sm text-white hover:text-luxury-bronze transition-colors duration-300 underline underline-offset-4 drop-shadow-lg">
+              View Project Case Study →
+            </a>
+          </div>
+        </div>
+
+        <!-- Desktop: Overlapping Layout -->
+        <div class="hidden lg:grid grid-cols-12 items-center">
+
+          <!-- Text Box (Overlapping, Left Side) -->
+          <div class="col-span-5 z-20 relative">
+            <div class="bg-luxury-black/95 backdrop-blur-xl p-12 border-l-2 border-luxury-bronze shadow-2xl">
+              <p class="font-sans text-[10px] uppercase tracking-widest text-luxury-bronze mb-6 drop-shadow-lg">
+                Currently in Development
+              </p>
+              <h2 class="font-serif text-5xl xl:text-6xl text-white leading-tight mb-8 drop-shadow-lg">
+                The Azure<br/>Meridian
+              </h2>
+              <p class="font-sans text-base text-gray-400 mb-6 flex items-center gap-3 flex-wrap drop-shadow-lg">
+                <span>Maldives</span>
+                <span class="text-white/30">•</span>
+                <span>120 Keys</span>
+                <span class="text-white/30">•</span>
+                <span>Q4 2026</span>
+              </p>
+              <p class="font-sans text-sm text-gray-400 leading-relaxed mb-8 max-w-md drop-shadow-lg">
+                An ultra-luxury overwater resort redefining tropical hospitality through sustainable design and unparalleled guest experience.
+              </p>
+              <a href="#" class="inline-block font-sans text-sm text-white hover:text-luxury-bronze transition-colors duration-300 underline underline-offset-4 drop-shadow-lg">
+                View Project Case Study →
+              </a>
+            </div>
+          </div>
+
+          <!-- Image (Right Side, 70% Width) -->
+          <div class="col-span-7 col-start-6 z-10">
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1200&q=80"
+                alt="The Azure Meridian luxury resort"
+                class="w-full h-[700px] object-cover saturate-[0.6] brightness-[0.8] sepia-[0.2] hover:saturate-100 hover:brightness-100 hover:sepia-0 hover:-translate-y-2 transition-all duration-[1200ms] ease-out"
+              />
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Project Index Table -->
+  <section class="bg-[#121212] border-t border-white/5 pb-24">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+      <!-- Header -->
+      <p class="font-sans text-[10px] uppercase tracking-widest text-luxury-bronze mb-8">
+        Active Pipeline
+      </p>
+
+      <!-- Table Structure -->
+      <div class="border-t border-white/10">
+
+        <!-- Row 1: Vanguard City Hotel -->
+        <div class="pipeline-row flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-8 border-b border-white/10 hover:bg-white/5 group cursor-pointer opacity-0 translate-y-8 transition-all duration-700 delay-[100ms]">
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            Vanguard City Hotel
+          </div>
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            London, UK
+          </div>
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            New Build
+          </div>
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            Permitting
+          </div>
+        </div>
+
+        <!-- Row 2: The Dune Resort -->
+        <div class="pipeline-row flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-8 border-b border-white/10 hover:bg-white/5 group cursor-pointer opacity-0 translate-y-8 transition-all duration-700 delay-[300ms]">
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            The Dune Resort
+          </div>
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            Dubai, UAE
+          </div>
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            Renovation
+          </div>
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            Construction
+          </div>
+        </div>
+
+        <!-- Row 3: Alpine Wellness -->
+        <div class="pipeline-row flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-8 border-b border-white/10 hover:bg-white/5 group cursor-pointer opacity-0 translate-y-8 transition-all duration-700 delay-[500ms]">
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            Alpine Wellness
+          </div>
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            Aspen, USA
+          </div>
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            Mixed-Use
+          </div>
+          <div class="font-sans text-lg text-white/60 group-hover:text-luxury-bronze transition-colors duration-300 md:w-1/4">
+            Q3 2027
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-luxury-black border-t border-white/5 pt-32 pb-12">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <!-- Main Footer Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16 space-y-12 md:space-y-0">
+
+        <!-- Brand Anchor (Col 1) -->
+        <div class="col-span-1">
+          <h2 class="font-serif text-8xl text-white/5 leading-none mb-4">
+            HIG
+          </h2>
+          <p class="font-sans text-[10px] text-luxury-bronze/60 tracking-wide uppercase">
+            Global Headquarters, NY.
+          </p>
+        </div>
+
+        <!-- Divisions (Col 2) -->
+        <div class="col-span-1">
+          <h3 class="font-sans text-[10px] uppercase tracking-widest text-luxury-bronze mb-6">
+            Sectors
+          </h3>
+          <ul class="space-y-3">
+            <li>
+              <a href="../index.html" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Back to Hub
+              </a>
+            </li>
+            <li>
+              <a href="../affordable-housing/" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Housing
+              </a>
+            </li>
+            <li>
+              <a href="../property-management/" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Management
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Corporate (Col 3) -->
+        <div class="col-span-1">
+          <h3 class="font-sans text-[10px] uppercase tracking-widest text-luxury-bronze mb-6">
+            Corporate
+          </h3>
+          <ul class="space-y-3">
+            <li>
+              <a href="../index.html#investors" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Investor Relations
+              </a>
+            </li>
+            <li>
+              <a href="../index.html#press" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Press
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact (Col 4) -->
+        <div class="col-span-1">
+          <h3 class="font-sans text-[10px] uppercase tracking-widest text-luxury-bronze mb-6">
+            Inquiries
+          </h3>
+          <div class="space-y-3">
+            <p class="font-sans text-sm text-white">
+              <a href="mailto:hotels@higcompanies.com" class="hover:text-luxury-bronze transition-colors duration-300">
+                hotels@higcompanies.com
+              </a>
+            </p>
+            <p class="font-sans text-sm text-white">
+              <a href="tel:+12125550145" class="hover:text-luxury-bronze transition-colors duration-300">
+                +1 (212) 555-0145
+              </a>
+            </p>
+            <p class="font-sans text-sm text-neutral-400 leading-relaxed mt-4">
+              45 Rockefeller Plaza, Suite 2800<br/>
+              New York, NY 10111
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Row -->
+      <div class="border-t border-white/5 pt-8">
+        <p class="font-sans text-xs text-white/20 text-center">
+          © 2026 HIG Companies. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Navigation & Mobile Menu Scripts -->
+  <script>
+    // Navbar Scroll Effect
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('translate-x-full');
+    });
+
+    mobileMenuClose.addEventListener('click', () => {
+      mobileMenu.classList.add('translate-x-full');
+    });
+
+    // Close mobile menu when clicking a link
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+      });
+    });
+
+    // Scroll Reveal for Strategy Cards
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          // Stagger delay for each card (150ms apart)
+          setTimeout(() => {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }, index * 150);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Observe all strategy cards
+    const strategyCards = document.querySelectorAll('.strategy-card');
+    strategyCards.forEach(card => {
+      observer.observe(card);
+    });
+
+    // Pipeline Table Waterfall Animation
+    const pipelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          pipelineObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.2,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    // Observe all pipeline rows
+    const pipelineRows = document.querySelectorAll('.pipeline-row');
+    pipelineRows.forEach(row => {
+      pipelineObserver.observe(row);
+    });
+  </script>
+
+</body>
+</html>

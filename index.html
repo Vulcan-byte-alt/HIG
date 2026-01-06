@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIG Companies</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'luxury-black': '#050505', // Deep Obsidian
+            'luxury-charcoal': '#121212', // Soft Contrast
+            'luxury-gold': '#D4AF37', // Metallic Gold
+            'luxury-white': '#F9F9F9', // Off-White Text
+          },
+          fontFamily: {
+            'serif': ['Playfair Display', 'serif'], // For Headings
+            'sans': ['Inter', 'sans-serif'], // For Body
+          },
+          letterSpacing: {
+            'luxury': '.15em', // For main headings (Rolex-style)
+            'luxury-wide': '.25em', // For subheadings
+            'luxury-ultra': '.35em', // For labels/small text
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Animations -->
+  <style>
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    .ken-burns {
+      animation: kenBurns 20s ease-out infinite alternate;
+    }
+
+    /* Navigation Scroll Effect */
+    #navbar.scrolled {
+      background-color: rgba(5, 5, 5, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-luxury-black text-luxury-white">
+
+  <!-- Navigation Bar -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-6 flex justify-between items-center">
+      <!-- Logo -->
+      <div class="logo">
+        <h1 class="font-serif text-xl md:text-2xl font-bold text-white tracking-wide">
+          HIG COMPANIES
+        </h1>
+      </div>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex space-x-8 lg:space-x-12">
+        <li>
+          <a href="#about" class="font-sans text-xs uppercase tracking-[0.2em] text-white hover:text-luxury-gold transition-colors duration-300">
+            About
+          </a>
+        </li>
+        <li>
+          <a href="#divisions" class="font-sans text-xs uppercase tracking-[0.2em] text-white hover:text-luxury-gold transition-colors duration-300">
+            Divisions
+          </a>
+        </li>
+        <li>
+          <a href="#portfolio" class="font-sans text-xs uppercase tracking-[0.2em] text-white hover:text-luxury-gold transition-colors duration-300">
+            Portfolio
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="font-sans text-xs uppercase tracking-[0.2em] text-white hover:text-luxury-gold transition-colors duration-300">
+            Contact
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Image with Ken Burns Effect -->
+    <div class="absolute inset-0 ken-burns">
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80"
+        alt="Modern architecture"
+        class="w-full h-full object-cover"
+      />
+    </div>
+
+    <!-- Dark Overlay -->
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 text-center px-6">
+      <h1 class="font-serif text-6xl md:text-7xl lg:text-8xl tracking-luxury mb-6">
+        BUILDING LEGACIES
+      </h1>
+      <p class="font-sans text-sm md:text-base uppercase tracking-luxury-ultra text-luxury-gold">
+        Hotel Development. Housing. Property Management.
+      </p>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <div class="flex flex-col items-center gap-2">
+        <span class="font-sans text-xs uppercase tracking-wider text-luxury-white/70">Scroll</span>
+        <svg
+          class="w-6 h-6 text-luxury-gold"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 9l-7 7-7-7"
+          />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Bridge Section -->
+  <section class="bg-luxury-black py-20">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <!-- Connector Line -->
+      <div class="w-px h-16 bg-luxury-gold/50 mx-auto mb-8"></div>
+
+      <!-- Headline -->
+      <h2 class="font-sans text-xs uppercase tracking-widest text-luxury-gold mb-6">
+        A Diversified Portfolio
+      </h2>
+
+      <!-- Mission Statement -->
+      <p class="font-serif text-xl md:text-2xl text-white/80 leading-relaxed max-w-2xl mx-auto">
+        We are a premier real estate holding company dedicated to architectural excellence and community impact. From luxury hospitality to essential housing, we build environments that endure.
+      </p>
+    </div>
+  </section>
+
+  <!-- Divisions Gateway Section -->
+  <section id="divisions" class="relative z-10 -mt-2 pt-12 pb-24 bg-luxury-black">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-1">
+
+      <!-- Card 1: Hotel Development -->
+      <a href="/hotel-development/" class="group relative h-[600px] overflow-hidden block">
+        <!-- Background Image (Grayscale by default) -->
+        <div class="absolute inset-0 transition-all duration-700 ease-out grayscale group-hover:grayscale-0 group-hover:scale-110">
+          <img
+            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80"
+            alt="Luxury Hotel Development"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition-all duration-700"></div>
+
+        <!-- Content -->
+        <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+          <h3 class="font-serif text-2xl md:text-3xl text-white mb-3 tracking-wide">
+            HOTEL DEVELOPMENT
+          </h3>
+          <p class="font-sans text-sm text-gray-400 mb-6 leading-relaxed">
+            Crafting world-class hospitality destinations with architectural excellence.
+          </p>
+
+          <!-- Explore Button (Fades in on hover) -->
+          <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-center gap-2">
+            <span class="font-sans text-xs uppercase tracking-[0.2em] text-luxury-gold">
+              Explore
+            </span>
+            <svg class="w-4 h-4 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2: Affordable Housing -->
+      <a href="/affordable-housing/" class="group relative h-[600px] overflow-hidden block">
+        <!-- Background Image (Grayscale by default) -->
+        <div class="absolute inset-0 transition-all duration-700 ease-out grayscale group-hover:grayscale-0 group-hover:scale-110">
+          <img
+            src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80"
+            alt="Affordable Housing Development"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition-all duration-700"></div>
+
+        <!-- Content -->
+        <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+          <h3 class="font-serif text-2xl md:text-3xl text-white mb-3 tracking-wide">
+            AFFORDABLE HOUSING
+          </h3>
+          <p class="font-sans text-sm text-gray-400 mb-6 leading-relaxed">
+            Building sustainable communities with quality housing solutions for all.
+          </p>
+
+          <!-- Explore Button (Fades in on hover) -->
+          <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-center gap-2">
+            <span class="font-sans text-xs uppercase tracking-[0.2em] text-luxury-gold">
+              Explore
+            </span>
+            <svg class="w-4 h-4 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3: Property Management -->
+      <a href="/property-management/" class="group relative h-[600px] overflow-hidden block">
+        <!-- Background Image (Grayscale by default) -->
+        <div class="absolute inset-0 transition-all duration-700 ease-out grayscale group-hover:grayscale-0 group-hover:scale-110">
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+            alt="Property Management Services"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition-all duration-700"></div>
+
+        <!-- Content -->
+        <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+          <h3 class="font-serif text-2xl md:text-3xl text-white mb-3 tracking-wide">
+            PROPERTY MANAGEMENT
+          </h3>
+          <p class="font-sans text-sm text-gray-400 mb-6 leading-relaxed">
+            Delivering exceptional service and maximizing value for property owners.
+          </p>
+
+          <!-- Explore Button (Fades in on hover) -->
+          <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-center gap-2">
+            <span class="font-sans text-xs uppercase tracking-[0.2em] text-luxury-gold">
+              Explore
+            </span>
+            <svg class="w-4 h-4 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Monolith Footer -->
+  <footer class="bg-luxury-black border-t border-white/5 pt-32 pb-12">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <!-- Main Footer Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16 space-y-12 md:space-y-0">
+
+        <!-- Brand Anchor (Col 1) -->
+        <div class="col-span-1">
+          <h2 class="font-serif text-8xl text-white/5 leading-none mb-4">
+            HIG
+          </h2>
+          <p class="font-sans text-[10px] text-luxury-gold/60 tracking-wide uppercase">
+            Global Headquarters, NY.
+          </p>
+        </div>
+
+        <!-- Divisions (Col 2) -->
+        <div class="col-span-1">
+          <h3 class="font-sans text-[10px] uppercase tracking-widest text-luxury-gold mb-6">
+            Sectors
+          </h3>
+          <ul class="space-y-3">
+            <li>
+              <a href="/hotel-development/" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Hospitality
+              </a>
+            </li>
+            <li>
+              <a href="/affordable-housing/" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Housing
+              </a>
+            </li>
+            <li>
+              <a href="/property-management/" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Management
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Corporate (Col 3) -->
+        <div class="col-span-1">
+          <h3 class="font-sans text-[10px] uppercase tracking-widest text-luxury-gold mb-6">
+            Corporate
+          </h3>
+          <ul class="space-y-3">
+            <li>
+              <a href="#investors" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Investor Relations
+              </a>
+            </li>
+            <li>
+              <a href="#leadership" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Leadership
+              </a>
+            </li>
+            <li>
+              <a href="#careers" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Careers
+              </a>
+            </li>
+            <li>
+              <a href="#press" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Press
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact (Col 4) -->
+        <div class="col-span-1">
+          <h3 class="font-sans text-[10px] uppercase tracking-widest text-luxury-gold mb-6">
+            Inquiries
+          </h3>
+          <div class="space-y-3">
+            <p class="font-sans text-sm text-white">
+              <a href="mailto:info@higcompanies.com" class="hover:text-luxury-gold transition-colors duration-300">
+                info@higcompanies.com
+              </a>
+            </p>
+            <p class="font-sans text-sm text-white">
+              <a href="tel:+12125550199" class="hover:text-luxury-gold transition-colors duration-300">
+                +1 (212) 555-0199
+              </a>
+            </p>
+            <p class="font-sans text-sm text-neutral-400 leading-relaxed mt-4">
+              45 Rockefeller Plaza<br/>
+              New York, NY
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Row -->
+      <div class="border-t border-white/5 pt-8">
+        <p class="font-sans text-xs text-white/20 text-center">
+          © 2026 HIG Companies. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Navigation Scroll Effect Script -->
+  <script>
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>

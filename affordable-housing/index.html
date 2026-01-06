@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Affordable Housing Division | HIG Companies</title>
+  <meta name="description" content="Institutional-grade affordable housing development with proven impact and sustainability.">
+
+  <!-- Fonts: Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#1A1A1A',
+            elevated: '#242424',
+            white: '#F5F5F5',
+            muted: '#A0A0A0',
+            gold: {
+              DEFAULT: '#C5A059',
+              hover: '#D4B36A',
+              pressed: '#B8975E',
+            },
+            'luxury-sage': '#8DA399', // Muted Green/Grey for Sustainability (Affordable Housing)
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          fontSize: {
+            'hero': ['64px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '400' }],
+            'h2': ['48px', { lineHeight: '1.2', letterSpacing: '-0.01em', fontWeight: '500' }],
+            'h3': ['36px', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '500' }],
+            'h4': ['28px', { lineHeight: '1.4', fontWeight: '600' }],
+            'h5': ['20px', { lineHeight: '1.4', fontWeight: '600' }],
+            'body': ['18px', { lineHeight: '1.6', fontWeight: '400' }],
+            'small': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'tiny': ['14px', { lineHeight: '1.4', fontWeight: '500', letterSpacing: '0.01em' }],
+          },
+          spacing: {
+            '4': '0.25rem',
+            '8': '0.5rem',
+            '12': '0.75rem',
+            '16': '1rem',
+            '24': '1.5rem',
+            '32': '2rem',
+            '48': '3rem',
+            '64': '4rem',
+            '96': '6rem',
+            '128': '8rem',
+          },
+          transitionTimingFunction: {
+            'ease-default': 'cubic-bezier(0.33, 1, 0.68, 1)',
+            'cinematic': 'cubic-bezier(0.76, 0, 0.24, 1)',
+          },
+        },
+      },
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer base {
+      body {
+        @apply font-body bg-obsidian text-white;
+      }
+
+      h1, h2, h3 {
+        @apply font-display;
+      }
+
+      h4, h5, h6 {
+        @apply font-body;
+      }
+    }
+
+    /* Grain Texture Overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="300" height="300" filter="url(%23noise)" opacity="0.05"/></svg>');
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: overlay;
+    }
+
+    /* Navigation Scroll Effect */
+    #navbar.scrolled {
+      background-color: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(141, 163, 153, 0.1); /* Sage tint */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-6 flex justify-between items-center">
+
+      <!-- Left: Back to Hub + Logo -->
+      <div class="flex items-center gap-8">
+        <!-- Back to Hub Arrow -->
+        <a href="../index.html" class="text-white/60 hover:text-[#8DA399] transition-colors duration-300 group" aria-label="Back to Hub">
+          <svg class="w-5 h-5 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+        </a>
+
+        <!-- Division Branding -->
+        <div class="flex items-center gap-3">
+          <span class="font-sans text-xl tracking-wide text-white/50">HIG</span>
+          <span class="text-white/30">|</span>
+          <span class="font-serif text-xl tracking-wide text-white">HOUSING</span>
+        </div>
+      </div>
+
+      <!-- Right: Navigation Links -->
+      <div class="hidden md:flex space-x-12">
+        <a href="#communities" class="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-white/80 hover:text-[#8DA399] transition-colors duration-300">
+          Communities
+        </a>
+        <a href="#sustainability" class="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-white/80 hover:text-[#8DA399] transition-colors duration-300">
+          Sustainability
+        </a>
+        <a href="#impact" class="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-white/80 hover:text-[#8DA399] transition-colors duration-300">
+          Impact
+        </a>
+        <a href="#contact" class="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-white/80 hover:text-[#8DA399] transition-colors duration-300">
+          Contact
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="md:hidden text-white/80 hover:text-[#8DA399] transition-colors duration-300" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen w-full flex items-center justify-start overflow-hidden">
+
+    <!-- Background Image -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2340&auto=format&fit=crop"
+        alt="Modern sustainable housing architecture"
+        class="w-full h-full object-cover"
+        style="filter: saturate(0.7) contrast(1.15);"
+      >
+      <!-- Gradient Overlay (Left-to-Right) -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/50 to-transparent"></div>
+    </div>
+
+    <!-- Blueprint Grid Lines (Behind Text) -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <div class="absolute left-[25%] top-0 bottom-0 border-r border-white/5"></div>
+      <div class="absolute left-[50%] top-0 bottom-0 border-r border-white/5"></div>
+      <div class="absolute left-[75%] top-0 bottom-0 border-r border-white/5"></div>
+    </div>
+
+    <!-- Hero Content (Vertically Centered) -->
+    <div class="relative z-10 pl-12 md:pl-60">
+
+      <!-- Text Content with Sage Border -->
+      <div class="inline-block border-l-4 border-[#8DA399] pl-16 space-y-8">
+
+        <!-- Pre-title -->
+        <p class="font-sans text-xs font-bold uppercase tracking-widest text-[#8DA399]">
+          DIVISION: RESIDENTIAL
+        </p>
+
+        <!-- Main Title (Stacked Vertically) -->
+        <h1 class="font-serif text-6xl md:text-7xl text-white leading-tight">
+          Function.<br>
+          Form.<br>
+          Future.
+        </h1>
+
+        <!-- Subtext -->
+        <p class="font-sans text-lg text-white/80 max-w-md leading-relaxed">
+          Creating sustainable urban sanctuaries that elevate the human experience.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Living System Bento Grid Section -->
+  <section class="bg-obsidian pt-64 pb-48 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Header -->
+      <h2 class="font-sans text-xs font-bold uppercase tracking-widest text-[#8DA399] mb-24">
+        THE URBAN STANDARD
+      </h2>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+
+        <!-- Card 1: Net Zero Ready (Tall Image Card) -->
+        <div class="group relative col-span-1 md:col-span-1 md:row-span-2 min-h-[500px] md:h-auto overflow-hidden border border-white/10 hover:border-[#8DA399] transition-all duration-500">
+
+          <!-- Background Image -->
+          <img
+            src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop"
+            alt="Green roof and vertical gardens"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          >
+
+          <!-- Gradient Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+
+          <!-- Text Content -->
+          <div class="absolute bottom-0 left-0 p-12 md:p-16 z-10 max-w-[80%] md:max-w-[70%]">
+            <h3 class="font-serif text-3xl text-white mb-2">Net Zero Ready</h3>
+            <p class="font-sans text-xs tracking-wide text-white/60 leading-relaxed">
+              Solar integration and passive cooling systems standard across all units.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: Community Fabric (Image Card) -->
+        <div class="group relative col-span-1 md:col-span-2 min-h-[500px] overflow-hidden border border-white/10 hover:border-[#8DA399] transition-all duration-500">
+
+          <!-- Background Image -->
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop"
+            alt="Modern collaborative workspace"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          >
+
+          <!-- Gradient Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+
+          <!-- Watermark Number -->
+          <span class="absolute top-4 right-6 text-8xl font-serif text-white/5 select-none pointer-events-none z-10">01</span>
+
+          <!-- Action Arrow (Hover) -->
+          <div class="absolute top-6 right-8 text-2xl text-[#8DA399] opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10">
+            ↗
+          </div>
+
+          <!-- Text Content -->
+          <div class="absolute bottom-0 left-0 p-12 md:p-16 z-10 max-w-[80%] md:max-w-[70%]">
+            <h3 class="font-serif text-3xl text-white mb-2">Community Fabric</h3>
+            <p class="font-sans text-xs tracking-wide text-white/60 leading-relaxed">
+              Shared workspaces, rooftop gardens, and daycare integration.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3: Transit Oriented (Image Card) -->
+        <div class="group relative col-span-1 md:col-span-2 min-h-[500px] overflow-hidden border border-white/10 hover:border-[#8DA399] transition-all duration-500">
+
+          <!-- Background Image -->
+          <img
+            src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop"
+            alt="Modern urban transit station"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          >
+
+          <!-- Gradient Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+
+          <!-- Watermark Number -->
+          <span class="absolute top-4 right-6 text-8xl font-serif text-white/5 select-none pointer-events-none z-10">02</span>
+
+          <!-- Action Arrow (Hover) -->
+          <div class="absolute top-6 right-8 text-2xl text-[#8DA399] opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10">
+            ↗
+          </div>
+
+          <!-- Text Content -->
+          <div class="absolute bottom-0 left-0 p-12 md:p-16 z-10 max-w-[80%] md:max-w-[70%]">
+            <h3 class="font-serif text-3xl text-white mb-2">Transit Oriented</h3>
+            <p class="font-sans text-xs tracking-wide text-white/60 leading-relaxed">
+              100% of developments located within 500m of major transit hubs.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-obsidian border-t border-white/5 pt-64 pb-24">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <!-- Main Footer Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-20 mb-32 space-y-16 md:space-y-0">
+
+        <!-- Brand Anchor (Col 1) -->
+        <div class="col-span-1">
+          <h2 class="font-serif text-8xl text-white/5 leading-none mb-8">
+            HIG
+          </h2>
+          <p class="font-sans text-[10px] text-[#8DA399]/60 tracking-wide uppercase">
+            Global Headquarters, NY.
+          </p>
+        </div>
+
+        <!-- Sectors (Col 2) -->
+        <div class="col-span-1">
+          <h3 class="font-sans text-[10px] uppercase tracking-widest text-[#8DA399] mb-8">
+            Sectors
+          </h3>
+          <ul class="space-y-5">
+            <li>
+              <a href="../index.html" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Back to Hub
+              </a>
+            </li>
+            <li>
+              <a href="../hotel-development/" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Hospitality
+              </a>
+            </li>
+            <li>
+              <a href="../property-management/" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Management
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Corporate (Col 3) -->
+        <div class="col-span-1">
+          <h3 class="font-sans text-[10px] uppercase tracking-widest text-[#8DA399] mb-8">
+            Corporate
+          </h3>
+          <ul class="space-y-5">
+            <li>
+              <a href="../index.html#investors" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Investor Relations
+              </a>
+            </li>
+            <li>
+              <a href="../index.html#careers" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                Careers
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Inquiries (Col 4) -->
+        <div class="col-span-1">
+          <h3 class="font-sans text-[10px] uppercase tracking-widest text-[#8DA399] mb-8">
+            Inquiries
+          </h3>
+          <ul class="space-y-5">
+            <li>
+              <a href="mailto:housing@higcompanies.com" class="font-sans text-sm text-neutral-400 hover:text-white transition-colors duration-300">
+                housing@higcompanies.com
+              </a>
+            </li>
+            <li>
+              <p class="font-sans text-sm text-neutral-400">
+                +1 (212) 555-0100
+              </p>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom (Legal) -->
+      <div class="border-t border-white/5 pt-12 mt-12">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+          <p class="font-sans text-xs text-neutral-500">
+            &copy; 2025 HIG Companies. All rights reserved.
+          </p>
+          <div class="flex gap-12">
+            <a href="../index.html#privacy" class="font-sans text-xs text-neutral-500 hover:text-white transition-colors duration-300">
+              Privacy Policy
+            </a>
+            <a href="../index.html#terms" class="font-sans text-xs text-neutral-500 hover:text-white transition-colors duration-300">
+              Terms of Use
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scroll Detection Script -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>
